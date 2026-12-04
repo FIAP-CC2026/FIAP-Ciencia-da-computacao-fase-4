@@ -60,6 +60,16 @@ def visualizar_rede():
     for a, b, d in CONEXOES:
         print(f"  {a} ---- {b}   {d} m")
 
+    lista = montar_lista(CONEXOES)
+    if lista is None:
+        pendente()
+        return
+    print("\nlista de adjacência:")
+    for codigo, vizinhos in lista.items():
+        conexoes = ", ".join(f"{vizinho} ({distancia} m)"
+                             for vizinho, distancia in vizinhos)
+        print(f"  {codigo}: {conexoes or 'sem conexões'}")
+
     resultado = rede.criar_matriz_adjacencia(MODULOS, CONEXOES)
     if resultado is None:
         pendente()
